@@ -53,6 +53,24 @@ canvas {
   height: 100%;
 }
 
+/* 竖屏视口：把游戏限制在 720:1280 的框内并居中。
+   Cocos 的 cc_exact_fit_screen 按 #GameDiv 的尺寸设置 canvas，所以限制这里
+   就能同时限制渲染区域与触摸命中区域；框外是页面背景，既不显示地图也不响应点击。
+   两个 min() 保证窗口比设计稿更宽或更瘦高时都保持比例、不拉伸。 */
+body {
+  background-color: #000;
+}
+
+#GameDiv {
+  width: min(100vw, calc(100vh * 720 / 1280));
+  height: min(100vh, calc(100vw * 1280 / 720));
+  width: min(100vw, calc(100dvh * 720 / 1280));
+  height: min(100dvh, calc(100vw * 1280 / 720));
+  margin: auto;
+  flex: none;
+  overflow: hidden;
+}
+
 :root {
   --safe-top: env(safe-area-inset-top);
   --safe-right: env(safe-area-inset-right);
